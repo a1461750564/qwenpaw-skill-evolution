@@ -1,0 +1,23 @@
+{
+  "id": "qwenpaw-skill-eval",
+  "name": "QwenPaw Skill Evolution Engine",
+  "version": "2.1.0",
+  "description": "\u6280\u80fd\u8d28\u91cf\u8bc4\u4f30 + \u8fdb\u5316\u8fed\u4ee3 + \u751f\u547d\u5468\u671f\u7ba1\u7406",
+  "dependencies": [
+    "fastapi",
+    "uvicorn",
+    "pyyaml",
+    "fastmcp"
+  ],
+  "meta": {
+    "port": 8788,
+    "host": "127.0.0.1",
+    "enable_mcp": true,
+    "auto_inject_protocol": true,
+    "evolution_budget": {
+      "max_tokens_per_run": 50000,
+      "max_api_calls_per_run": 10,
+      "auto_approve_under": 5
+    }
+  }
+}

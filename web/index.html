@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>技能监控看板 — SkillEval Console</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <div class="app">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-left">
+                <h1>技能进化引擎</h1>
+                <span class="version-badge" id="pluginVersion">v2.1.0</span>
+                <span class="status-dot" id="statusDot"></span>
+                <span class="status-label" id="statusLabel">连接中...</span>
+            </div>
+            <div class="header-right">
+                <select id="agentSwitch" class="agent-select" title="切换 Agent">
+                    <option value="">加载中...</option>
+                </select>
+                <span class="platform-badge" id="platformBadge">--</span>
+                <span class="auto-refresh-label">
+                    <input type="checkbox" id="autoRefreshToggle" checked>
+                    <label for="autoRefreshToggle">自动刷新 (10s)</label>
+                </span>
+                <button id="refreshBtn" class="btn btn-secondary">刷新</button>
+            </div>
+        </header>
+
+        <!-- Stats Bar -->
+        <div class="stats-bar" id="statsBar">
+            <div class="stat-item">
+                <span class="stat-value" id="statTotal">0</span>
+                <span class="stat-label">技能总数</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-value" id="statAvgScore">0.00</span>
+                <span class="stat-label">平均评分</span>
+            </div>
+            <div class="stat-item stat-item--clickable" id="statStagedItem" onclick="scrollToStaged()">
+                <span class="stat-value" id="statStaged">0</span>
+                <span class="stat-label">待审批</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-value" id="statLastUpdate">--</span>
+                <span class="stat-label">最近进化</span>
+            </div>
+        </div>
+
+        <div class="main">
+            <!-- Left: Skill List -->
+            <aside class="sidebar">
+                <div class="section-header">
+                    <h2>技能清单</h2>
+                    <span class="count-badge" id="skillCount">0</span>
+                </div>
+                <div class="search-bar">
+                    <input type="text" id="searchInput" placeholder="搜索技能..." autocomplete="off">
+                </div>
+                <div id="skillList" class="skill-list">
+                    <div class="loading">加载中...</div>
+                </div>
+            </aside>
+
+            <!-- Right: Detail Panel -->
+            <main class="content">
+                <!-- Welcome State -->
+                <div id="welcomeState" class="welcome-state">
+                    <h2>选择左侧技能查看详情</h2>
+                </div>
+
+                <!-- Skill Detail (hidden by default) -->
+                <div id="skillDetail" class="skill-detail" style="display:none;">
+                    <div class="detail-header">
+                        <div>
+                            <h2 id="detailName">--</h2>
+                            <p class="detail-desc" id="detailDesc" style="display:none;"></p>
+                            <div class="badges" id="detailBadges"></div>
+                        </div>
+                        <div class="detail-actions">
+                            <button id="viewContentBtn" class="btn btn-secondary">查看内容</button>
+                        </div>
+                    </div>
+
+                    <!-- Score Overview -->
+                    <div class="score-overview">
+                        <div class="score-big">
+                            <span id="scoreValue">0.00</span>
+                            <span class="score-label">综合评分</span>
+                        </div>
+                        <div class="score-chart">
+                            <canvas id="radarChart" width="300" height="300"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Dimension Scores -->
+                    <div class="dimension-grid" id="dimensionGrid"></div>
+
+                    <!-- Constraint Status -->
+                    <div class="section" id="constraintSection">
+                        <h3>约束检查</h3>
+                        <div id="constraintStatus" class="constraint-status"></div>
+                    </div>
+
+                    <!-- Root Cause Analysis -->
+                    <div class="section" id="traceSection" style="display:none;">
+                        <h3>根因分析</h3>
+                        <div id="traceReport" class="trace-report"></div>
+                    </div>
+
+                    <!-- Version History -->
+                    <div class="section">
+                        <h3>版本历史</h3>
+                        <div id="versionHistory" class="version-list"></div>
+                    </div>
+
+                    <!-- Score Trend Chart -->
+                    <div class="section" id="trendSection">
+                        <h3>评分趋势</h3>
+                        <canvas id="trendLineChart" width="600" height="180"></canvas>
+                    </div>
+                </div>
+
+                <!-- Staging Panel -->
+                <div class="section staging-panel" id="stagingPanel">
+                    <div class="section-header">
+                        <h3>暂存区</h3>
+                        <span class="count-badge" id="stagedCount">0</span>
+                    </div>
+                    <div id="stagedList" class="staged-list">
+                        <div class="empty-state">暂存区为空</div>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <!-- Skill Content Modal -->
+        <div id="contentModal" class="modal" style="display:none;">
+            <div class="modal-backdrop" onclick="closeModal('contentModal')"></div>
+            <div class="modal-content modal-wide">
+                <div class="modal-header">
+                    <h3 id="contentModalTitle">技能内容</h3>
+                    <button class="btn-close" onclick="closeModal('contentModal')">&times;</button>
+                </div>
+                <pre id="contentModalBody" class="skill-content"></pre>
+            </div>
+        </div>
+
+        <!-- Toast Notification -->
+        <div id="toast" class="toast" style="display:none;">
+            <span id="toastMessage"></span>
+        </div>
+    </div>
+
+    <script src="/static/dashboard.js"></script>
+</body>
+</html>
