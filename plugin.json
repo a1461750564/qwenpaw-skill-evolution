@@ -3,6 +3,7 @@
   "name": "QwenPaw Skill Evolution Engine",
   "version": "2.1.0",
   "description": "\u6280\u80fd\u8d28\u91cf\u8bc4\u4f30 + \u8fdb\u5316\u8fed\u4ee3 + \u751f\u547d\u5468\u671f\u7ba1\u7406",
+  "platforms": ["darwin", "linux"],
   "dependencies": [
     "fastapi",
     "uvicorn",

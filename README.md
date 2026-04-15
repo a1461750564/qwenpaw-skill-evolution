@@ -4,6 +4,8 @@
 [![License](https://img.shields.io/badge/license-MIT-green)](./LICENSE)
 [![Python](https://img.shields.io/badge/python-3.12+-blue.svg)](https://www.python.org/)
 
+> **⚠️ 平台限制**：仅支持 macOS 和 Linux，**不兼容 Windows**。在 Windows 上安装可能导致 QwenPaw 无法启动。
+
 QwenPaw 插件 —— 技能质量评估 + GEPA 反射式进化 + 生命周期管理。
 
 > Skill quality evaluation + GEPA reflective evolution + lifecycle management for QwenPaw agents.
